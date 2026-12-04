@@ -1,0 +1,231 @@
+{
+    "transactions": [
+        {
+            "id": "TX-8924A",
+            "src": "Acc-9921",
+            "tgt": "Acc-3412",
+            "vol": "$4,250.00",
+            "score": "0.14",
+            "risk": false
+        },
+        {
+            "id": "TX-8924B",
+            "src": "Acc-1049",
+            "tgt": "Merch-002",
+            "vol": "$85.50",
+            "score": "0.02",
+            "risk": false
+        },
+        {
+            "id": "TX-8924C",
+            "src": "Acc-7711",
+            "tgt": "IP-Offshore",
+            "vol": "$142,000.00",
+            "score": "0.98",
+            "risk": true
+        },
+        {
+            "id": "TX-8924D",
+            "src": "Acc-5510",
+            "tgt": "Acc-2199",
+            "vol": "$1,200.00",
+            "score": "0.22",
+            "risk": false
+        },
+        {
+            "id": "TX-8924E",
+            "src": "Device-X9",
+            "tgt": "Acc-7711",
+            "vol": "Login Init",
+            "score": "0.89",
+            "risk": true
+        },
+        {
+            "id": "TX-8924F",
+            "src": "Acc-1122",
+            "tgt": "Merch-099",
+            "vol": "$14.99",
+            "score": "0.01",
+            "risk": false
+        },
+        {
+            "id": "TX-8924G",
+            "src": "IP-Proxy-44",
+            "tgt": "Acc-8800",
+            "vol": "Auth Request",
+            "score": "0.95",
+            "risk": true
+        },
+        {
+            "id": "TX-8924H",
+            "src": "Acc-8800",
+            "tgt": "Wallet-Ext",
+            "vol": "$50,000.00",
+            "score": "0.99",
+            "risk": true
+        },
+        {
+            "id": "TX-8924I",
+            "src": "Acc-3344",
+            "tgt": "Acc-3345",
+            "vol": "$500.00",
+            "score": "0.10",
+            "risk": false
+        },
+        {
+            "id": "TX-8924J",
+            "src": "Acc-9921",
+            "tgt": "Merch-012",
+            "vol": "$120.00",
+            "score": "0.05",
+            "risk": false
+        }
+    ],
+    "alerts": [
+        {
+            "title": "High-Confidence Topology Anomaly",
+            "time": "Just now",
+            "body": "GAT layer identified anomalous structural density. Account 7711 initiated large transfer immediately following login from untrusted Device-X9.",
+            "meta": "Nodes involved: [Acc-7711, IP-Offshore, Device-X9] | Model Confidence: 98.4%"
+        },
+        {
+            "title": "Velocity Threshold Exceeded",
+            "time": "12 mins ago",
+            "body": "Rapid sequence of micro-transactions (smurfing pattern detected) linked to shared IP address.",
+            "meta": "Rule Trigger: GNN-Temporal-04 | Status: Auto-Frozen"
+        },
+        {
+            "title": "Proxy IP Login Attempt",
+            "time": "45 mins ago",
+            "body": "Node Acc-8800 accessed via known blacklisted VPN/Proxy pool (IP-Proxy-44), immediately followed by withdrawal attempt.",
+            "meta": "Rule Trigger: Geo-Anomaly-01 | Status: Blocked & Flagged"
+        },
+        {
+            "title": "Unusual Merchant Activity",
+            "time": "2 hours ago",
+            "body": "Sudden spike in high-value transactions directed to newly registered merchant node (Merch-099). GNN attention weights shifting.",
+            "meta": "Node Alert: [Merch-099] | Watchlist Updated"
+        }
+    ],
+    "graph": {
+        "nodes": [
+            {
+                "id": 0,
+                "x": 200,
+                "y": 250,
+                "type": "user",
+                "label": "Acc-9921"
+            },
+            {
+                "id": 1,
+                "x": 400,
+                "y": 150,
+                "type": "user",
+                "label": "Acc-3412"
+            },
+            {
+                "id": 2,
+                "x": 450,
+                "y": 350,
+                "type": "user",
+                "label": "Acc-7711"
+            },
+            {
+                "id": 3,
+                "x": 700,
+                "y": 250,
+                "type": "ip",
+                "label": "IP-Offshore"
+            },
+            {
+                "id": 4,
+                "x": 250,
+                "y": 400,
+                "type": "device",
+                "label": "Device-X9"
+            },
+            {
+                "id": 5,
+                "x": 600,
+                "y": 100,
+                "type": "user",
+                "label": "Merch-002"
+            },
+            {
+                "id": 6,
+                "x": 100,
+                "y": 150,
+                "type": "user",
+                "label": "Acc-1049"
+            },
+            {
+                "id": 7,
+                "x": 750,
+                "y": 400,
+                "type": "ip",
+                "label": "IP-Proxy-44"
+            },
+            {
+                "id": 8,
+                "x": 550,
+                "y": 450,
+                "type": "user",
+                "label": "Acc-8800"
+            },
+            {
+                "id": 9,
+                "x": 800,
+                "y": 100,
+                "type": "user",
+                "label": "Wallet-Ext"
+            }
+        ],
+        "edges": [
+            {
+                "source": 0,
+                "target": 1,
+                "risk": false
+            },
+            {
+                "source": 6,
+                "target": 5,
+                "risk": false
+            },
+            {
+                "source": 0,
+                "target": 2,
+                "risk": false
+            },
+            {
+                "source": 2,
+                "target": 3,
+                "risk": true
+            },
+            {
+                "source": 4,
+                "target": 2,
+                "risk": true
+            },
+            {
+                "source": 1,
+                "target": 5,
+                "risk": false
+            },
+            {
+                "source": 7,
+                "target": 8,
+                "risk": true
+            },
+            {
+                "source": 8,
+                "target": 9,
+                "risk": true
+            },
+            {
+                "source": 8,
+                "target": 3,
+                "risk": true
+            }
+        ]
+    }
+}

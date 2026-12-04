@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusGNN | Financial Fraud Detection</title>
+    <!-- Google Fonts for professional typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================= LANDING PAGE VIEW ================= -->
+    <div id="landing-view" class="view active">
+        <nav class="top-nav">
+            <div class="logo">Nexus<span>GNN</span></div>
+            <div class="nav-links">
+                <a href="#features">Architecture</a>
+                <a href="#about">Research</a>
+                <button class="btn-primary" onclick="launchDashboard()">Launch System</button>
+            </div>
+        </nav>
+
+        <header class="hero">
+            <div class="hero-content">
+                <div class="badge">Project Version 2.0</div>
+                <h1>Multi-Modal Financial Fraud Detection</h1>
+                <p>An advanced AI architecture leveraging Relational Graph Convolutional Networks (RGCN) and Graph Attention Networks (GAT) to capture complex, non-linear fraudulent typologies in real-time transaction streams.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary" onclick="launchDashboard()">Enter Live Dashboard</button>
+                    <a href="#features" class="btn-secondary">View Documentation</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="abstract-graph">
+                    <!-- Pure CSS abstract representation of a network -->
+                    <div class="node n1"></div>
+                    <div class="node n2"></div>
+                    <div class="node n3"></div>
+                    <div class="node n4 danger-node"></div>
+                    <div class="edge e1"></div>
+                    <div class="edge e2"></div>
+                    <div class="edge e3"></div>
+                </div>
+            </div>
+        </header>
+
+        <section id="features" class="features-section">
+            <div class="section-header">
+                <h2>System Capabilities</h2>
+                <p>Engineered for high-throughput financial environments</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">📊</div>
+                    <h3>Multi-Modal Ingestion</h3>
+                    <p>Aggregates tabular transaction data, IP logs, and behavioral metrics into a unified heterogeneous graph structure.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🧠</div>
+                    <h3>Graph Attention (GAT)</h3>
+                    <p>Dynamically weights connections between entities, isolating dense fraudulent sub-graphs while minimizing false positives.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">⚡</div>
+                    <h3>Real-Time Streaming</h3>
+                    <p>Processes incoming ledgers with sub-second latency, providing continuous evaluation of evolving network topologies.</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>&copy; 2026 GNN Fraud Detection Project. Designed for presentation.</p>
+        </footer>
+    </div>
+
+    <!-- ================= DASHBOARD VIEW ================= -->
+    <div id="dashboard-view" class="view">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">Nexus<span>GNN</span></div>
+                <div class="system-status">
+                    <span class="pulse"></span> System Online
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="menu-label">Analytics</li>
+                <li><a href="#" onclick="switchTab('overview', this)" class="nav-link active">Real-Time Overview</a></li>
+                <li><a href="#" onclick="switchTab('graph', this)" class="nav-link">Network Topology</a></li>
+                <li class="menu-label">Security</li>
+                <li><a href="#" onclick="switchTab('alerts', this)" class="nav-link">Anomaly Logs <span class="badge-alert">3</span></a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <button class="btn-exit" onclick="exitDashboard()">← Exit Dashboard</button>
+            </div>
+        </div>
+
+        <div class="main-panel">
+            <header class="panel-header">
+                <h2 id="current-tab-title">Real-Time Overview</h2>
+                <div class="user-profile">
+                    <div class="avatar">Admin</div>
+                </div>
+            </header>
+
+            <div class="panel-content">
+                
+                <!-- Overview Tab -->
+                <div id="overview" class="tab-content active">
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span class="metric-title">Nodes Processed</span>
+                            <span class="metric-value">2,845,102</span>
+                            <span class="metric-trend positive">↑ 12% vs last hour</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-title">Active Edges</span>
+                            <span class="metric-value">8,192,440</span>
+                            <span class="metric-trend">Stable</span>
+                        </div>
+                        <div class="metric-card alert-card">
+                            <span class="metric-title">Flagged Sub-graphs</span>
+                            <span class="metric-value danger-text">14</span>
+                            <span class="metric-trend negative">Attention Required</span>
+                        </div>
+                    </div>
+
+                    <div class="data-section">
+                        <div class="section-heading">
+                            <h3>Live Transaction Stream</h3>
+                            <button class="btn-sm">Export CSV</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Edge ID (Txn)</th>
+                                        <th>Source Node</th>
+                                        <th>Target Node</th>
+                                        <th>Volume (USD)</th>
+                                        <th>GNN Risk Score</th>
+                                        <th>Classification</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="live-transactions">
+                                    <!-- JS Injected -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Network Topology Tab -->
+                <div id="graph" class="tab-content">
+                    <div class="graph-header">
+                        <div class="graph-info">
+                            <h3>Interactive Structural Analysis</h3>
+                            <p>Displaying attention weights and heterogeneous connections. Red edges indicate high fraud probability paths.</p>
+                        </div>
+                        <div class="graph-legend">
+                            <span class="legend-item"><span class="dot user"></span> Account Node</span>
+                            <span class="legend-item"><span class="dot ip"></span> IP Node</span>
+                            <span class="legend-item"><span class="dot device"></span> Device Node</span>
+                            <span class="legend-item"><span class="line alert"></span> High Risk Edge</span>
+                        </div>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="gnnCanvas" width="900" height="500"></canvas>
+                    </div>
+                </div>
+
+                <!-- Alerts Tab -->
+                <div id="alerts" class="tab-content">
+                    <div class="alerts-container" id="alert-feed">
+                        <!-- JS Injected -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
